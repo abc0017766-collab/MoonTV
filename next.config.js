@@ -11,6 +11,8 @@ const nextConfig = {
   reactStrictMode: false,
   swcMinify: true,
 
+  transpilePackages: ['lucide-react', 'artplayer', 'hls.js'],
+
   // Uncoment to add domain whitelist
   images: {
     unoptimized: true,
@@ -73,7 +75,8 @@ if (process.env.NODE_ENV === 'development') {
 }
 
 // 检测是否为云平台构建
-const isCloudflarePages = process.env.CF_PAGES === '1' || 
+const isCloudflarePages =
+  process.env.CF_PAGES === '1' ||
   process.env.CLOUDFLARE_PAGES === '1' ||
   process.argv.includes('pages:build');
 
@@ -95,7 +98,8 @@ const isDockerBuild = process.env.DOCKER_ENV === 'true';
  * 本地 `next build` 仍会走 next-pwa，由 `postbuild: scripts/restore-sw.js`
  * 自动还原，无需人工 cp。
  */
-const isCloudPlatform = isCloudflarePages || isVercel || isNetlify || isDockerBuild;
+const isCloudPlatform =
+  isCloudflarePages || isVercel || isNetlify || isDockerBuild;
 
 const withPWA = require('next-pwa')({
   dest: 'public',
